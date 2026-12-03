@@ -2,6 +2,7 @@
   "releases": [
     {
       "title": "Quase Indo",
+      "slug": "quase-indo",
       "links": [
         {
           "label": "Spotify",
@@ -42,6 +43,7 @@
     },
     {
       "title": "Se Move",
+      "slug": "se-move",
       "links": [
         {
           "label": "Spotify",
@@ -82,6 +84,7 @@
     },
     {
       "title": "TAG",
+      "slug": "tag",
       "links": [
         {
           "label": "Spotify",
@@ -122,6 +125,7 @@
     },
     {
       "title": "Consequência de Estar Acordado",
+      "slug": "consequencia",
       "links": [
         {
           "label": "Spotify",

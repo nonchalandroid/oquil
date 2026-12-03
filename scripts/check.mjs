@@ -15,7 +15,7 @@ const local = new Set([...html.matchAll(/(?:src|href)="(assets\/[^"?]+)(?:\?[^"]
 for (const file of local) await stat(path.join(root, file));
 for (const [, href] of html.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
   if (href.startsWith('#') || href.startsWith('mailto:')) continue;
-  assert.equal(new URL(href).protocol, 'https:', `Link externo inválido: ${href}`);
+  assert.equal(new URL(href, 'https://oquil.com.br/').protocol, 'https:', `Link externo inválido: ${href}`);
 }
 assert.equal((html.match(/<h1\b/g) || []).length, 1, 'A página deve ter um h1');
 const story = html.match(/<span class="story-full">([\s\S]*?)<\/span>/)?.[1];
@@ -84,6 +84,16 @@ assert.equal((catalog.match(/class="release-cover"/g) || []).length, releases.le
 for (const release of releases) {
   assert.ok(release.cover?.src, `Single sem capa: ${release.title}`);
   await stat(path.join(root, release.cover.src));
+  assert.match(release.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+  assert.ok(catalog.includes(`href="/${release.slug}/"`));
+  const page = await readFile(path.join(root, release.slug, 'index.html'), 'utf8');
+  const url = `https://oquil.com.br/${release.slug}/`;
+  assert.ok(page.includes(`property="og:url" content="${url}"`));
+  assert.ok(page.includes(`property="og:image" content="https://oquil.com.br/${release.cover.src}"`));
+  for (const link of release.links) {
+    assert.ok(page.includes(`href="${link.href.replaceAll('&', '&amp;')}"`), `Plataforma ausente em ${url}: ${link.label}`);
+  }
+
 }
 assert.ok(!/0[1-4](Spotify|YouTube|Apple|Amazon)/.test(html), 'Nome de plataforma com numeração colada');
 assert.ok(html.includes('voltei em 2026'), 'Retorno em 2026 ausente na biografia');

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import published from '../content.json';
+import Palette from './Palette.jsx';
 import { Field } from './Fields.jsx';
 import { clearDraft, convertImage, loadDraft, saveDraft } from './draft.js';
 import { connect, publish } from './github.js';
@@ -8,7 +9,7 @@ import { validateContent } from '../validateContent.mjs';
 
 const tabs = {
   releases: 'Lançamentos', site: 'Página inicial', archive: 'Trajetória',
-  press: 'Imprensa', platforms: 'Plataformas', seo: 'SEO', preview: 'Prévia',
+  press: 'Imprensa', platforms: 'Plataformas', seo: 'SEO', palette: 'Cores', preview: 'Prévia',
 };
 
 function Admin() {
@@ -158,7 +159,9 @@ function Admin() {
       <iframe title="Prévia do rascunho" src="./preview.html" ref={frame} onLoad={() => { sendPreview(); setReviewed(true); }} />
     </> : <fieldset disabled={busy}>
       <legend>{tabs[tab]}</legend>
-      <Field name={tab} value={content[tab]} change={value => update(tab, value)} context={context} />
+      {tab === 'palette' ? <Palette palette={content.palette} change={value => update('palette', value)}
+        featured={content.site.featured} releases={content.releases} images={images} /> :
+        <Field name={tab} value={content[tab]} change={value => update(tab, value)} context={context} />}
       {tab === 'platforms' && <Field name="spotifyArtistUrl" value={content.spotifyArtistUrl} change={value => update('spotifyArtistUrl', value)} context={context} />}
     </fieldset>}
   </main>;

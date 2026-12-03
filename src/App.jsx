@@ -1,3 +1,4 @@
+import { paletteStyle } from './palette.mjs';
 import React from 'react';
 import Story from './Story.jsx';
 import Signature from './Signature.jsx';
@@ -43,9 +44,9 @@ function Press() {
 }
 
 export default function App() {
-  const { site } = useSiteContent();
+  const { site, palette } = useSiteContent();
   usePageEffects();
-  return <div className="site-shell">
+  return <div className="site-shell" data-custom-palette={palette ? "" : undefined} style={paletteStyle(palette)}>
     <div id="top" className="top-anchor" aria-hidden="true" />
     <BrandSymbols /><a className="skip-link" href="#conteudo">Ir para o conteúdo</a>
     <header className="nav"><Wordmark /><nav className="nav-links" aria-label="Navegação principal"><a href="#sobre"><span className="nav-number" aria-hidden="true">01</span>{site.navigation[0]}</a><a href="#catalogo"><span className="nav-number" aria-hidden="true">02</span>{site.navigation[1]}</a><a href="#trajetoria"><span className="nav-number" aria-hidden="true">03</span>{site.navigation[2]}</a><a href="#press"><span className="nav-number" aria-hidden="true">04</span>{site.navigation[3]}</a></nav><div className="reading-progress" aria-hidden="true" /></header>

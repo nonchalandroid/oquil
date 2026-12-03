@@ -388,3 +388,17 @@ footer{padding-inline:clamp(22px,7vw,112px)}
 .release-page .music-window-release{padding-right:0}
 .release-page .music-window-release h1{font-size:clamp(18px,5vw,32px);line-height:1.3;margin-bottom:8px;overflow-wrap:anywhere}
 .release-page-home{margin:0 24px 24px}
+
+[data-custom-palette]{background:var(--ink)}
+[data-custom-palette] .intro,[data-custom-palette] .catalog,[data-custom-palette] .press{
+  background:radial-gradient(ellipse at 90% 10%,rgba(var(--theme-glow),.22),transparent 56%),linear-gradient(var(--ink),var(--theme-surface),var(--ink))
+}
+[data-custom-palette] .hero{background:var(--ink)}
+[data-custom-palette] .hero:after{
+  background:linear-gradient(0deg,var(--ink),transparent 55%),radial-gradient(ellipse at 82% 40%,rgba(var(--theme-glow),.28),transparent 65%),linear-gradient(90deg,rgba(4,7,8,.83),rgba(4,7,8,.24))
+}
+[data-custom-palette] .music-window,[data-custom-palette] .music-window-hero{background:var(--theme-surface)}
+[data-custom-palette] .music-window-hero:after{background:linear-gradient(transparent,var(--theme-surface))}
+[data-custom-palette] .button,[data-custom-palette] .release-action{
+  background:linear-gradient(145deg,rgba(var(--gold-rgb),.19),rgba(var(--theme-glow),.14)),var(--ink)
+}

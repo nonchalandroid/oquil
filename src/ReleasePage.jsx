@@ -1,8 +1,11 @@
+import { paletteStyle } from './palette.mjs';
+import { useSiteContent } from './SiteContent.jsx';
 import React from 'react';
 import { BrandSymbols } from './Icons.jsx';
 import { PlatformLinks } from './Streaming.jsx';
 
 export default function ReleasePage({ release }) {
+  const { palette } = useSiteContent();
   const url = `https://oquil.com.br/${release.slug}/`;
   const title = `${release.title} | o Quil`;
   const description = `Ouça ${release.title}, de o Quil, na sua plataforma de música.`;
@@ -27,7 +30,7 @@ export default function ReleasePage({ release }) {
       <meta property="og:image:alt" content={`Capa de ${release.title}`} />
       <meta name="twitter:card" content="summary_large_image" />
     </head>
-    <body>
+    <body data-custom-palette={palette ? "" : undefined} style={paletteStyle(palette)}>
       <BrandSymbols />
       <main className="release-page">
         <section className="music-window" aria-labelledby="release-page-title">
@@ -45,7 +48,7 @@ export default function ReleasePage({ release }) {
           <nav className="music-window-links" aria-label={`Plataformas de ${release.title}`}>
             <PlatformLinks links={release.links} />
           </nav>
-          <a className="text-link release-page-home" href="/#catalogo">Ver catálogo de o Quil</a>
+          <a className="text-link release-page-home" href="/#catalogo">Voltar ao catálogo</a>
         </section>
       </main>
     </body>

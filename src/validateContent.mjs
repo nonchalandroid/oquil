@@ -1,9 +1,13 @@
+import { defaultPalette, isColor } from './palette.mjs';
 const https = value => {
   try { return new URL(value).protocol === 'https:'; }
   catch { return false; }
 };
 
 export function validateContent(content) {
+  if (content.palette != null && !Object.keys(defaultPalette).every(key => isColor(content.palette[key]))) {
+    throw new Error('Use uma cor hexadecimal válida para fundo, destaque e luz ambiente.');
+  }
   const { releases, archive, press, platforms, site, seo } = content;
   const slugs = releases.map(item => item.slug);
   if (!slugs.length || new Set(slugs).size !== slugs.length || slugs.some(slug =>

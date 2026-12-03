@@ -16,6 +16,7 @@ function ReleaseDisclosure({ release }) {
   return <details className="release-platforms" name="catalog-platforms" onToggle={onToggle}>
     <summary><img className="release-cover" src={release.cover.src.replace('assets/', 'assets/thumbs/')} alt={`Capa de ${release.title}`} width={release.cover.width} height={release.cover.height} loading="lazy" decoding="async" /><span className="release-title">{release.title}</span><span className="release-action">Ouvir<Icon name="plus" className="stream-toggle" /></span></summary>
     <nav className="release-links" ref={panel} aria-label={`Ouvir ${release.title}`}><PlatformLinks links={release.links} /></nav>
+    <a className="text-link release-share" href={`/${release.slug}/`} aria-label={`Link para compartilhar ${release.title}`}>Link para compartilhar <Icon /></a>
   </details>;
 }
 

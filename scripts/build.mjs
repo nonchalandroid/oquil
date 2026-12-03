@@ -7,7 +7,7 @@ const root = path.resolve(import.meta.dirname, '..');
 await mkdir(path.join(root, '.build'), { recursive: true });
 const common = { bundle: true, minify: true, define: { 'process.env.NODE_ENV': '"production"' }, absWorkingDir: root };
 await build({ ...common, entryPoints: ['src/server.jsx'], outfile: '.build/server.cjs', platform: 'node', format: 'cjs' });
-const { default: { html } } = await import(pathToFileURL(path.join(root, '.build/server.cjs')).href);
+const { default: { html, releasePages } } = await import(pathToFileURL(path.join(root, '.build/server.cjs')).href);
 const trackingId = (name, pattern) => {
   const id = process.env[name]?.trim() || '';
   if (id && !pattern.test(id)) throw new Error(`ID inválido em ${name}`);
@@ -32,6 +32,11 @@ await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
 for (const file of ['index.html', 'assets', 'CNAME', 'robots.txt', 'sitemap.xml', 'favicon.ico', 'apple-touch-icon.png', 'site.webmanifest', 'browserconfig.xml']) {
   await cp(path.join(root, file), path.join(dist, file), { recursive: true });
+}
+for (const { slug, markup } of releasePages) {
+  const directory = path.join(dist, slug);
+  await mkdir(directory);
+  await writeFile(path.join(directory, 'index.html'), markup);
 }
 console.log('Página React pré-renderizada. Arquivos públicos: dist/.');
 

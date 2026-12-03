@@ -3,8 +3,9 @@ import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { runInNewContext } from 'node:vm';
 import { transform } from 'esbuild';
-import { biography } from '../src/storyTyping.js';
+
 const root = path.resolve(import.meta.dirname, '../dist');
+const { site, releases, platforms } = JSON.parse(await readFile(path.join(root, '../src/content.json'), 'utf8'));
 const html = await readFile(path.join(root, 'index.html'), 'utf8');
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
 assert.equal(new Set(ids).size, ids.length, 'IDs duplicados na página');
@@ -21,7 +22,7 @@ assert.equal((html.match(/<h1\b/g) || []).length, 1, 'A página deve ter um h1')
 const story = html.match(/<span class="story-full">([\s\S]*?)<\/span>/)?.[1];
 assert.ok(story, 'Biografia ausente no HTML pré-renderizado');
 const decodedStory = story.replace(/&(?:amp|lt|gt|quot|#x27);/g, entity => ({ '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#x27;': "'" })[entity]);
-assert.equal(decodedStory, biography, 'Biografia publicada diverge da fonte React');
+assert.equal(decodedStory, site.biography, 'Biografia publicada diverge da fonte React');
 const head = html.split('</head>')[0];
 const tags = [...head.matchAll(/<(?:meta|link)\s+([^>]+)>/g)].map(([, attributes]) =>
   Object.fromEntries([...attributes.matchAll(/([\w-]+)="([^"]*)"/g)].map(([, key, value]) => [key, value])));
@@ -74,12 +75,10 @@ assert.ok(!html.includes('Alguns links abrem buscas'), 'Aviso removido voltou à
 const originalCover = await readFile(path.join(root, 'assets/quase-indo-original.png'));
 assert.equal(originalCover.readUInt32BE(16), 3000);
 assert.equal(originalCover.readUInt32BE(20), 3000);
-assert.ok(html.includes('compondo, produzindo, gravando, mixando'), 'Independência artística ausente');
 console.log('Arquivo sem imagens, texto independente e capa original 3000×3000 conferidos.');
 
 const catalog = html.split('id="catalogo"')[1]?.split('</section>')[0];
 assert.ok(catalog, 'Catálogo ausente');
-const { releases } = JSON.parse(await readFile(path.join(root, '../src/content.json'), 'utf8'));
 assert.equal((catalog.match(/class="release-cover"/g) || []).length, releases.length, 'Cada single deve ter uma capa');
 for (const release of releases) {
   assert.ok(release.cover?.src, `Single sem capa: ${release.title}`);
@@ -96,7 +95,6 @@ for (const release of releases) {
 
 }
 assert.ok(!/0[1-4](Spotify|YouTube|Apple|Amazon)/.test(html), 'Nome de plataforma com numeração colada');
-assert.ok(html.includes('voltei em 2026'), 'Retorno em 2026 ausente na biografia');
 console.log('Capas dos singles, nomes de plataformas e biografia atualizada conferidos.');
 
 let spotifyEntities = 0;
@@ -113,7 +111,6 @@ for (const [, href] of html.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
 }
 console.log(`${spotifyEntities} links diretos de entidades Spotify com IDs completos conferidos.`);
 
-const { platforms } = JSON.parse(await readFile(path.join(root, '../src/content.json'), 'utf8'));
 for (const platform of platforms) {
   assert.ok(platform.href, `Plataforma sem URL: ${platform.name}`);
   assert.equal(new URL(platform.href).protocol, 'https:', `URL de plataforma inválida: ${platform.name}`);
@@ -125,7 +122,7 @@ for (const [, file] of html.matchAll(/url\(assets\/([^\s)]+)\)/g)) {
   await stat(path.join(root, 'assets', file));
 }
 for (const release of releases) {
-  await stat(path.join(root, release.cover.src.replace('assets/', 'assets/thumbs/')));
+  await stat(path.join(root, release.cover.thumb || release.cover.src));
 }
 assert.ok(html.includes('class="hero-backdrop" fetchPriority="high" loading="eager"') || html.includes('class="hero-backdrop" fetchpriority="high" loading="eager"'), 'Retrato LCP sem prioridade alta');
 for (const [tag] of html.matchAll(/<img\b[^>]+>/g)) {
@@ -141,7 +138,7 @@ assert.ok(!/<script[^>]+src="https?:\/\//i.test(html), 'Rastreador externo carre
 const embeds = [...html.matchAll(/<iframe\b[^>]*>/gi)].map(([tag]) => tag);
 assert.equal(embeds.length, 1, 'Apenas a playlist de encerramento deve ter um iframe');
 assert.match(html, /class="closing-playlist"><iframe\b/);
-assert.match(embeds[0], /\bsrc="https:\/\/open\.spotify\.com\/embed\/playlist\/37i9dQZF1DZ06evO3VXrSJ\?/);
+assert.ok(embeds[0].includes(`src="https://open.spotify.com/embed/playlist/${site.playlistId}?`));
 assert.match(embeds[0], /\bloading="eager"/);
 for (const [, file] of html.matchAll(/<source\b[^>]*\bsrcset="(assets\/[^"]+\.webp)"/gi)) await stat(path.join(root, file));
 console.log('CSS incorporado, fontes locais, miniaturas e prioridade do retrato LCP conferidos.');

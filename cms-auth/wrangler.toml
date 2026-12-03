@@ -1,0 +1,6 @@
+name = "oquil-cms-auth"
+main = "worker.mjs"
+compatibility_date = "2026-12-03"
+
+[vars]
+SITE_ORIGIN = "https://oquil.com.br"

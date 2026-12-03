@@ -3,6 +3,8 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
+import { applySiteMetadata } from './site-metadata.mjs';
+import { validateContent } from '../src/validateContent.mjs';
 const root = path.resolve(import.meta.dirname, '..');
 await mkdir(path.join(root, '.build'), { recursive: true });
 const common = { bundle: true, minify: true, define: { 'process.env.NODE_ENV': '"production"' }, absWorkingDir: root };
@@ -25,7 +27,9 @@ const hash = bytes => createHash('sha256').update(bytes).digest('hex').slice(0, 
 await writeFile(path.join(root, 'assets/app.js'), js);
 await writeFile(path.join(root, 'assets/site.css'), css);
 const template = await readFile(path.join(root, 'src/document.html'), 'utf8');
-const page = template.replace('__APP_HTML__', html).replace('__JS_HASH__', hash(js)).replace('__SITE_CSS__', new TextDecoder().decode(css).replaceAll('url(', 'url(assets/')).replaceAll('__ICON_HASH__', hash(await readFile(path.join(root, 'favicon.ico'))));
+const content = JSON.parse(await readFile(path.join(root, 'src/content.json'), 'utf8'));
+validateContent(content);
+const page = applySiteMetadata(template, content).replace('__APP_HTML__', html).replace('__JS_HASH__', hash(js)).replace('__SITE_CSS__', new TextDecoder().decode(css).replaceAll('url(', 'url(assets/')).replaceAll('__ICON_HASH__', hash(await readFile(path.join(root, 'favicon.ico'))));
 await writeFile(path.join(root, 'index.html'), page);
 const dist = path.join(root, 'dist');
 await rm(dist, { recursive: true, force: true });
@@ -38,6 +42,19 @@ for (const { slug, markup } of releasePages) {
   await mkdir(directory);
   await writeFile(path.join(directory, 'index.html'), markup);
 }
+const admin = path.join(dist, 'admin');
+await mkdir(admin);
+await cp(path.join(root, 'src/admin/index.html'), path.join(admin, 'index.html'));
+await cp(path.join(root, 'src/admin/preview.html'), path.join(admin, 'preview.html'));
+await cp(path.join(root, 'src/admin/admin.css'), path.join(admin, 'admin.css'));
+await cp(path.join(root, 'src/admin/config.json'), path.join(admin, 'config.json'));
+await build({
+  ...common,
+  entryPoints: { admin: 'src/admin/Admin.jsx', preview: 'src/admin/Preview.jsx' },
+  outdir: admin,
+  platform: 'browser',
+  format: 'esm',
+});
 console.log('Página React pré-renderizada. Arquivos públicos: dist/.');
 
 // Invalida também os ícones referenciados por manifestos e atalhos instalados.

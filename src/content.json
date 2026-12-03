@@ -38,7 +38,8 @@
       "cover": {
         "src": "assets/quase-indo-capa.webp",
         "width": 900,
-        "height": 900
+        "height": 900,
+        "thumb": "assets/thumbs/quase-indo-capa.webp"
       }
     },
     {
@@ -79,7 +80,8 @@
       "cover": {
         "src": "assets/se-move-capa.webp",
         "width": 900,
-        "height": 900
+        "height": 900,
+        "thumb": "assets/thumbs/se-move-capa.webp"
       }
     },
     {
@@ -120,7 +122,8 @@
       "cover": {
         "src": "assets/tag-capa.webp",
         "width": 900,
-        "height": 900
+        "height": 900,
+        "thumb": "assets/thumbs/tag-capa.webp"
       }
     },
     {
@@ -161,7 +164,8 @@
       "cover": {
         "src": "assets/consequencia-capa.webp",
         "width": 900,
-        "height": 900
+        "height": 900,
+        "thumb": "assets/thumbs/consequencia-capa.webp"
       }
     }
   ],
@@ -281,5 +285,82 @@
       "profileHref": "https://tidal.com/artist/20087923"
     }
   ],
-  "spotifyArtistUrl": "https://open.spotify.com/intl-pt/artist/6ESKYkpnw4NtJZKGhnnPi0"
+  "spotifyArtistUrl": "https://open.spotify.com/intl-pt/artist/6ESKYkpnw4NtJZKGhnnPi0",
+  "site": {
+    "featured": "quase-indo",
+    "heroLocation": "Rio de Janeiro",
+    "heroCountry": "Brasil",
+    "heroPhoto": {
+      "src": "assets/o-quil-retrato-abertura.webp",
+      "width": 1673,
+      "height": 940
+    },
+    "mobilePhoto": {
+      "src": "assets/o-quil-retrato-mobile.webp",
+      "width": 700,
+      "height": 940
+    },
+    "featuredCover": {
+      "src": "assets/quase-indo-600.webp",
+      "width": 600,
+      "height": 600
+    },
+    "signature": {
+      "src": "assets/o-quil-assinatura-180.webp",
+      "width": 180,
+      "height": 81
+    },
+    "label": {
+      "src": "assets/brutt-gang-marca.webp",
+      "width": 440,
+      "height": 210
+    },
+    "biography": "Eu sou o Quil. Minha história com a música começou há mais de uma década, entre o rap, o trap e o R&B. Desde o início, sempre tive mais interesse em transformar o que vivia em música do que em seguir um caminho pronto.\n\nAo longo do tempo, lancei trabalhos, construí meu próprio catálogo e vivi fases muito diferentes. Também vieram períodos em que precisei me afastar. A vida aconteceu fora da música: mudanças, perdas, questões pessoais e responsabilidades que acabaram tomando o espaço que antes eu dedicava a criar.\n\nDepois de cerca de quatro anos longe dos lançamentos, voltei em 2026. Voltei fazendo do meu jeito: compondo, produzindo, gravando, mixando e cuidando de cada detalhe. Saíram “Consequência de Estar Acordado”, “TAG”, “Se Move” e “Quase Indo”. Foi uma forma de reencontrar esse lugar e mostrar que o projeto ainda estava aqui.\n\nSou artista do selo independente Brutt Gang, que leva esse nome em homenagem ao meu irmão, Matheus “brutt”, jogador de Counter-Strike. Sua memória faz parte da minha história e do que construo com a música.\n\nHoje, a música divide espaço com outras responsabilidades. Nem sempre consigo manter o ritmo que gostaria, e às vezes preciso parar para cuidar da vida que acontece ao redor dela. Mas não considero esses intervalos um ponto final. O Quil carrega todas essas fases, inclusive as que ainda estão por vir.",
+    "navigation": [
+      "História",
+      "Música",
+      "Trajetória",
+      "Imprensa"
+    ],
+    "catalogTitle": "Últimos lançamentos",
+    "archiveTitle": "linha do tempo",
+    "archiveCaption": "Cada lançamento, um capítulo.\nOs caminhos que trouxeram o Quil até aqui.",
+    "storyHeading": [
+      "This Is",
+      "o Quil"
+    ],
+    "pressHeading": [
+      "Na",
+      "imprensa."
+    ],
+    "pressIntro": "Matérias e referências sobre os lançamentos e a trajetória do artista.",
+    "closingPhoto": {
+      "src": "assets/o-quil-retrato-encerramento.webp",
+      "width": 1200,
+      "height": 674
+    },
+    "closingHeading": [
+      "Fica mais um",
+      "pouco."
+    ],
+    "playlistId": "37i9dQZF1DZ06evO3VXrSJ",
+    "playlistTitle": "This Is o Quil",
+    "instagram": "https://www.instagram.com/o.quil/",
+    "email": "oquil@proton.me",
+    "genius": "https://genius.com/artists/O-quil",
+    "copyright": "© 2026 o Quil. Todos os direitos reservados.",
+    "footerLocation": "Rio de Janeiro · Brasil"
+  },
+  "seo": {
+    "title": "o Quil | Quase Indo e discografia oficial",
+    "description": "Conheça o Quil, nome artístico de Fillipe Queiroz, artista independente brasileiro. Ouça Quase Indo, explore seus lançamentos, discografia e plataformas oficiais.",
+    "shareTitle": "o Quil | Quase Indo",
+    "shareDescription": "Ouça Quase Indo, conheça a trajetória de Fillipe Queiroz e explore a discografia oficial de o Quil, artista independente.",
+    "image": {
+      "src": "assets/o-quil-retrato.webp",
+      "width": 1600,
+      "height": 899
+    },
+    "imageAlt": "Retrato de o Quil"
+  }
 }

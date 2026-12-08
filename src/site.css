@@ -402,3 +402,11 @@ footer{padding-inline:clamp(22px,7vw,112px)}
 [data-custom-palette] .button,[data-custom-palette] .release-action{
   background:linear-gradient(145deg,rgba(var(--gold-rgb),.19),rgba(var(--theme-glow),.14)),var(--ink)
 }
+
+.nav-links .nav-icon{width:15px;height:15px;color:var(--gold)}
+.nav-links a:focus-visible{outline-offset:-3px}
+.release .release-share{display:inline-flex;align-items:center;gap:8px;font-size:12px}
+.release-share .icon{width:13px;height:13px}
+@media(max-width:760px){
+  .nav-links a{flex-direction:column;gap:3px;min-height:44px;line-height:1.15;text-align:center}
+}

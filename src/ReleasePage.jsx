@@ -11,6 +11,15 @@ export default function ReleasePage({ release }) {
   const description = `Ouça ${release.title}, de o Quil, na sua plataforma de música.`;
   const cover = `/${release.cover.src}`;
 
+  const recording = {
+    '@context': 'https://schema.org',
+    '@type': 'MusicRecording',
+    name: release.title,
+    url,
+    image: new URL(cover, url).href,
+    byArtist: { '@type': 'Person', name: 'o Quil', url: 'https://oquil.com.br/' },
+  };
+
   return <html lang="pt-BR">
     <head>
       <meta charSet="utf-8" />
@@ -28,6 +37,7 @@ export default function ReleasePage({ release }) {
       <meta property="og:description" content={description} />
       <meta property="og:image" content={`https://oquil.com.br${cover}`} />
       <meta property="og:image:alt" content={`Capa de ${release.title}`} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(recording).replaceAll('<', '\\u003c') }} />
       <meta name="twitter:card" content="summary_large_image" />
     </head>
     <body data-custom-palette={palette ? "" : undefined} style={paletteStyle(palette)}>

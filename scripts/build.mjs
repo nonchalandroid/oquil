@@ -34,6 +34,13 @@ await writeFile(path.join(root, 'index.html'), page);
 const dist = path.join(root, 'dist');
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
+const sitemapUrls = ['https://oquil.com.br/', ...releasePages.map(({ slug }) => `https://oquil.com.br/${slug}/`)];
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapUrls.map(url => `  <url><loc>${url}</loc></url>`).join('\n')}
+</urlset>
+`;
+await writeFile(path.join(root, 'sitemap.xml'), sitemap);
 for (const file of ['index.html', 'assets', 'CNAME', 'robots.txt', 'sitemap.xml', 'favicon.ico', 'apple-touch-icon.png', 'site.webmanifest', 'browserconfig.xml']) {
   await cp(path.join(root, file), path.join(dist, file), { recursive: true });
 }
